@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Берлин · 3D-прогулка</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="walk.css">
+  <link rel="stylesheet" href="walk-world.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" id="archive-eagle" role="img" aria-label="Стилизованный орёл архитектурного архива">
+          <img src="assets/heraldry/archive-eagle.svg" alt="" width="44" height="30">
+        </span>
+        <div class="brand-text">
+          <div class="brand-title" id="walk-brand">Берлин. Архитектурный архив</div>
+          <div class="brand-sub" id="walk-sub">Городские проекты 1930–1940-х годов</div>
+        </div>
+      </div>
+      <nav class="section-nav" id="walk-nav" aria-label="Разделы архива">
+        <a href="index.html#slide-00" id="nav-archive">Генплан</a>
+        <a href="index.html#slide-12" id="nav-business">Деловой Берлин</a>
+        <a href="walk.html" id="nav-walk" aria-current="page">3D-прогулка</a>
+      </nav>
+      <div class="lang-switcher" id="walk-languages" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-lang="de">DE</button>
+        <button class="lang-btn" type="button" data-lang="ru">RU</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+      </div>
+    </header>
+    <main class="walk-layout">
+      <section class="walk-main" aria-labelledby="walk-title">
+        <div class="walk-heading">
+          <h1 id="walk-title">3D-прогулка по Берлину</h1>
+          <div class="walk-modes" role="group" id="walk-modes" aria-label="Ракурс">
+            <button type="button" data-mode="model" aria-pressed="true" id="mode-model">Макет</button>
+            <button type="button" data-mode="street" aria-pressed="false" id="mode-street">С улицы</button>
+            <button type="button" data-mode="map" aria-pressed="false" id="mode-map">Карта</button>
+            <button type="button" data-mode="world" aria-pressed="false" id="mode-world">Войти в город</button>
+          </div>
+        </div>
+        <div class="walk-viewport" id="walk-viewport" tabindex="0" aria-label="Интерактивная 3D-сцена" aria-describedby="walk-instructions">
+          <div class="walk-markers" id="walk-markers" hidden></div>
+          <a class="walk-heraldry" href="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Berlin_(1935).svg" target="_blank" rel="noopener noreferrer">
+            <img src="assets/heraldry/berlin-1935.svg" alt="" width="25" height="48">
+            <span id="walk-coat-label">Герб Берлина<br>1935</span>
+          </a>
+          <div class="walk-switches">
+            <button type="button" class="walk-era" id="walk-time" aria-pressed="false" hidden></button>
+            <button type="button" class="walk-era" id="walk-era" aria-pressed="true" hidden></button>
+          </div>
+          <div class="walk-fallback" id="walk-fallback" role="status" hidden></div>
+          <div class="walk-step" id="walk-step"></div>
+          <div class="walk-movement" id="walk-movement" hidden>
+            <button type="button" data-move="forward" aria-label="Шаг вперёд">↑</button>
+            <button type="button" data-move="back" aria-label="Шаг назад">↓</button>
+          </div>
+          <div class="world-hud" id="world-hud" hidden>
+            <div class="world-location" id="world-location"></div>
+            <div class="world-actions">
+              <button type="button" id="world-subway" hidden>↓ U-Bahn</button>
+              <button type="button" id="world-mouse" aria-pressed="false">Осмотр мышью</button>
+              <button type="button" id="world-exit">Выйти</button>
+            </div>
+            <button class="world-minimap" id="world-open-map" type="button">
+              <canvas id="world-minimap" aria-hidden="true"></canvas>
+              <span class="world-north" id="world-north" aria-hidden="true">С</span>
+              <span class="world-map-label" id="world-map-label">Карта</span>
+            </button>
+            <div class="world-walk-stick" id="world-stick" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="world-wayfinding">
+              <div class="world-target" id="world-target" hidden>
+                <span class="world-target-arrow" id="world-bearing" aria-hidden="true">↑</span>
+                <div>
+                  <span class="world-target-name" id="world-target-name"></span>
+                  <span class="world-target-distance" id="world-target-distance"></span>
+                </div>
+                <a id="world-record" target="_blank" rel="noopener noreferrer" hidden>Карточка ↗</a>
+              </div>
+              <p class="world-tip" id="world-help"></p>
+              <p class="world-message" id="world-message" role="status" hidden></p>
+            </div>
+          </div>
+          <dialog class="world-map" id="world-map" aria-labelledby="world-map-title">
+            <div class="world-map-header">
+              <h2 id="world-map-title">Карта прогулки</h2>
+              <button type="button" id="world-close-map">Продолжить прогулку</button>
+            </div>
+            <div class="world-map-layout">
+              <div class="world-map-detail">
+                <canvas id="world-map-canvas" aria-hidden="true"></canvas>
+                <span class="world-north" id="world-map-north" aria-hidden="true">С</span>
+                <nav id="transit-links" class="transit-links"></nav>
+                <select id="world-aerial" aria-label="Подложка карты"><option value="">Схема прогулки</option><option value="1928">Аэрофотосъёмка 1928</option><option value="1938">Аэрофотосъёмка 1938</option></select>
+                <a id="world-plan" href="https://www.berlin.de/sen/stadtentwicklung/_assets/planung/flaechennutzungsplanung/berichte-plaene/speer_plan_1939.pdf" target="_blank" rel="noopener noreferrer"></a>
+                <p id="world-map-legend">Синяя отметка — ваше положение.</p>
+              </div>
+              <div class="world-map-destinations">
+                <h3 id="world-stops-title">Остановки</h3>
+                <ul id="world-stop-list"></ul>
+              </div>
+            </div>
+          </dialog>
+        </div>
+        <div class="walk-caption">
+          <p id="walk-instructions"></p>
+          <p id="walk-method"></p>
+          <a id="walk-credits" href="assets/street/CREDITS.md" target="_blank" rel="noopener">Модели и лицензии ↗</a>
+          <a class="walk-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+        </div>
+      </section>
+      <aside class="walk-sidebar">
+        <label for="walk-route" id="route-label">Маршрут</label>
+        <select id="walk-route">
+          <option value="business" id="route-business">Деловой Берлин · 10 остановок</option>
+          <option value="axis" id="route-axis">Генплан и исторический Берлин</option>
+        </select>
+        <div class="walk-controls">
+          <button type="button" id="walk-prev" aria-label="Предыдущая остановка">←</button>
+          <button type="button" id="walk-play" aria-pressed="false">Автопрогулка</button>
+          <button type="button" id="walk-next" aria-label="Следующая остановка">→</button>
+        </div>
+        <article class="walk-project" aria-live="polite">
+          <div class="walk-photo"><img id="walk-photo" alt=""></div>
+          <div class="walk-project-status" id="walk-status"></div>
+          <h2 id="walk-project-title"></h2>
+          <p class="walk-address" id="walk-address"></p>
+          <p class="walk-description" id="walk-description"></p>
+          <a id="walk-project-link"></a>
+          <div class="walk-evidence" id="walk-evidence" hidden>
+            <h3 id="walk-evidence-title"></h3>
+            <p id="walk-evidence-detail"></p>
+            <ul id="walk-sources"></ul>
+          </div>
+        </article>
+        <ol class="walk-stops" id="walk-stops"></ol>
+      </aside>
+    </main>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="slides-data.js"></script>
+  <script src="pictures.js"></script>
+  <script src="business-projects.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="walk-geodata.js"></script>
+  <script src="walk-west.js"></script>
+  <script src="vendor/loaders.js"></script>
+  <script src="walk-assets.js"></script>
+  <script src="vendor/yuka.min.js"></script>
+  <script src="assets/street/materials.js"></script>
+  <script src="assets/street/walls.js"></script>
+  <script src="walk-materials.js"></script>
+  <script src="walk-district.js"></script>
+  <script src="walk-site-plans.js"></script>
+  <script src="walk-roofs.js"></script>
+  <script src="walk-vehicles.js"></script>
+  <script src="walk-roads.js"></script>
+  <script src="walk-urban.js"></script>
+  <script src="assets/street/minerva.js"></script>
+  <script src="walk-landmarks.js"></script>
+  <script src="walk-historic.js"></script>
+  <script src="walk-historic-data.js"></script>
+  <script src="walk-models.js"></script>
+  <script src="assets/street/print.js"></script>
+  <script src="walk-1955.js"></script>
+  <script src="walk-street.js"></script>
+  <script src="walk-transit.js"></script>
+  <script src="walk-traffic.js"></script>
+  <script src="walk-life.js"></script>
+  <script src="walk-subway.js"></script>
+  <script src="walk-world.js"></script>
+  <script src="walk-blocks.js"></script>
+  <script src="walk-lighting.js"></script>
+  <script src="walk.js"></script>
+</body>
+</html>

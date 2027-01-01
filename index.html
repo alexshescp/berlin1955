@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Берлин. Архитектурный архив</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" id="archive-eagle" role="img" aria-label="Стилизованный орёл архитектурного архива">
+          <img src="assets/heraldry/archive-eagle.svg" alt="" width="44" height="30">
+        </span>
+        <div class="brand-text">
+          <div class="brand-title" id="brand-title">Берлин. Архитектурный архив</div>
+          <div class="brand-sub" id="brand-sub">Городские проекты 1930–1940-х годов</div>
+        </div>
+      </div>
+      <nav class="section-nav" id="section-nav" aria-label="Разделы архива">
+        <a href="#slide-00" data-section="archive" id="label-archive">Генплан</a>
+        <a href="#slide-12" data-section="business" id="label-business">Деловой Берлин</a>
+        <a href="walk.html" id="label-walk">3D-прогулка <span aria-hidden="true">↗</span></a>
+      </nav>
+
+      <div class="header-status">
+        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <span class="header-divider" aria-hidden="true"></span>
+        <div class="header-actions">
+          <button type="button" class="hdr-btn" id="btn-grid">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="2.5" y="2.5" width="6" height="6" />
+              <rect x="11.5" y="2.5" width="6" height="6" />
+              <rect x="2.5" y="11.5" width="6" height="6" />
+              <rect x="11.5" y="11.5" width="6" height="6" />
+            </svg>
+            <span id="label-grid">Сетка</span> <kbd>G</kbd>
+          </button>
+          <button type="button" class="hdr-btn" id="btn-autoplay">
+            <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" id="autoplay-icon">
+              <polygon points="6,4 16,10 6,16" fill="currentColor" stroke="none" />
+            </svg>
+            <span id="autoplay-label">Автопоказ</span>
+          </button>
+          <button type="button" class="hdr-btn" id="btn-fullscreen">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" />
+            </svg>
+            <span class="hide-sm" id="label-fullscreen">Экран</span> <kbd class="hide-sm">F</kbd>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Exhibition Stage -->
+    <main class="stage" id="stage">
+      <!-- Visual Plate Column -->
+      <section class="visual-col" id="visual-col" aria-label="Чертежи и визуализации">
+        <div class="visual-toolbar">
+          <div class="view-tabs" id="view-tabs" role="tablist" aria-label="Выбор визуализации"></div>
+          <button type="button" class="zoom-trigger" id="btn-zoom">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="9" cy="9" r="5.5" />
+              <line x1="13.2" y1="13.2" x2="17.2" y2="17.2" />
+              <line x1="9" y1="6.5" x2="9" y2="11.5" />
+              <line x1="6.5" y1="9" x2="11.5" y2="9" />
+            </svg>
+            <span id="label-zoom">Увеличить</span> <kbd>Z</kbd>
+          </button>
+        </div>
+
+        <div class="canvas-frame" id="canvas-frame">
+          <div class="canvas-content" id="canvas-content"></div>
+        </div>
+
+        <div class="caption-strip">
+          <p class="caption-text" id="caption-text"></p>
+          <span class="caption-source" id="caption-source"></span>
+        </div>
+      </section>
+
+      <!-- Monograph Info Column -->
+      <aside class="info-col" id="info-col" aria-label="Описание проекта">
+        <div class="info-scroll" id="info-scroll">
+          <div class="info-meta">
+            <span class="slide-badge" id="slide-badge">ЛИСТ 0</span>
+            <span class="slide-category" id="slide-category"></span>
+            <span class="status-pill" id="status-pill"></span>
+          </div>
+
+          <h1 class="slide-title" id="slide-title"></h1>
+          <div class="slide-subtitle" id="slide-subtitle"></div>
+
+          <p class="slide-summary" id="slide-summary"></p>
+          <div class="metrics-grid" id="metrics-grid"></div>
+          <div class="callouts-list" id="callouts-list"></div>
+          <div class="project-links" id="project-links" hidden>
+            <a id="project-source" target="_blank" rel="noopener noreferrer"></a>
+            <a id="project-walk"></a>
+          </div>
+
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Index Navigation Rail -->
+    <footer class="bottom-rail">
+      <span class="counter" id="slide-counter"></span>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="rail-inner">
+        <button type="button" class="nav-btn" id="btn-prev">
+          <span class="nav-arrow">←</span>
+          <span class="hide-sm" id="label-prev">Назад</span>
+        </button>
+
+        <nav class="timeline" id="timeline" aria-label="Список листов"></nav>
+
+        <button type="button" class="nav-btn" id="btn-next">
+          <span class="hide-sm" id="label-next">Вперёд</span>
+          <span class="nav-arrow">→</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Plate Catalogue Overview Modal -->
+  <div class="modal" id="grid-modal" role="dialog" aria-modal="true" aria-labelledby="grid-modal-title" hidden>
+    <div class="modal-backdrop" data-close="grid-modal"></div>
+    <div class="modal-panel grid-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="grid-modal-title">Опись всех листов</h2>
+          <p class="modal-sub" id="grid-modal-sub"></p>
+        </div>
+        <button type="button" class="icon-close" id="btn-close-grid" data-close="grid-modal">✕</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Zoom/Pan Modal -->
+  <div class="modal lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-backdrop" data-close="lightbox-modal"></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-header">
+        <div class="lightbox-title-wrap">
+          <span class="lightbox-badge" id="lb-badge">0</span>
+          <div>
+            <div class="lightbox-title" id="lb-title"></div>
+            <div class="lightbox-sub" id="lb-sub"></div>
+          </div>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="lb-btn" id="lb-prev-view">‹</button>
+          <span class="lb-view-count" id="lb-view-count">1 / 1</span>
+          <button type="button" class="lb-btn" id="lb-next-view">›</button>
+          <span class="header-divider" aria-hidden="true"></span>
+          <button type="button" class="lb-btn" id="lb-zoom-out">−</button>
+          <span class="lb-zoom-level" id="lb-zoom-level">100%</span>
+          <button type="button" class="lb-btn" id="lb-zoom-in">+</button>
+          <button type="button" class="lb-btn lb-btn-wide" id="lb-zoom-reset">Сброс</button>
+          <button type="button" class="icon-close" id="btn-close-lb" data-close="lightbox-modal">✕</button>
+        </div>
+      </div>
+
+      <div class="lightbox-viewport" id="lb-viewport">
+        <div class="lightbox-stage" id="lb-stage"></div>
+      </div>
+
+      <div class="lightbox-footer">
+        <p id="lb-caption"></p>
+        <span class="lb-hint" id="lb-hint"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic scripts for full offline file:// compatibility -->
+  <script src="i18n.js"></script>
+  <script src="blueprints.js"></script>
+  <script src="slides-data.js"></script>
+  <script src="pictures.js"></script>
+  <script src="business-projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
